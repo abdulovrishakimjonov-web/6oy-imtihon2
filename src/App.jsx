@@ -12,15 +12,25 @@ import Payment from "./pages/Payment";
 import Sozlamalar from "./pages/Sozlamalar";
 import Profile from "./pages/Profile";
 import Login from "./pages/Login";
+import ProtectedRoute from "./components/ProtectedRoute"; // ✅ QO‘SHILDI
 
 const App = () => {
   return (
-    <div>
+    <div className="bg-[#0C0A09] h-200">
       <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index={true} element={<Asosiy />} />
-          <Route path="/asosiy" element={<Asosiy />} />
-          <Route path="/menagerlar" element={<Menagerlar />} />
+
+        {/* 🔐 HIMOYALANGAN ROUTELAR */}
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <MainLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Asosiy />} />
+          <Route path="asosiy" element={<Asosiy />} />
+          <Route path="menagerlar" element={<Menagerlar />} />
           <Route path="adminlar" element={<Adminlar />} />
           <Route path="ustozlar" element={<Ustozlar />} />
           <Route path="studentlar" element={<Studentlar />} />
@@ -30,7 +40,10 @@ const App = () => {
           <Route path="sozlamalar" element={<Sozlamalar />} />
           <Route path="profile" element={<Profile />} />
         </Route>
+
+        {/* 🔓 LOGIN OCHIQ */}
         <Route path="/login" element={<Login />} />
+
       </Routes>
     </div>
   );

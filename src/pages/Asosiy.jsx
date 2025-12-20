@@ -1,14 +1,22 @@
 import React from "react";
+import { Menu, Sun, Users, User } from "lucide-react";
+import { useOutletContext } from "react-router-dom";
 
 const Asosiy = () => {
+  // const [open, setOpen] = React.useState(true);
+   const { setOpen } = useOutletContext();
+
   return (
-    <div className="w-full">
-      <div className="p-5.5 border-[] border-b-1 w-full pl-3">
-        <div class="flex items-center gap-4">
-          <button
-            data-slot="sidebar-trigger"
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 size-6"
-            data-sidebar="trigger"
+    <div className="w-full min-h-screen ">
+      {/* Header */}
+      <div className="w-full border-b border-neutral-600 px-6 py-4">
+        <div className="flex items-center justify-between">
+          {/* Left side - Menu and Title */}
+          <div className="flex items-center gap-4">
+           <button
+            type="button"
+            onClick={() => setOpen(prev => !prev)} // ✅ QO‘SHILDI
+            className="inline-flex items-center justify-center rounded-md transition hover:bg-white/10 size-6"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -17,46 +25,45 @@ const Asosiy = () => {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-panel-left size-6"
-              aria-hidden="true"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-white"
             >
-              <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-              <path d="M9 3v18"></path>
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
             </svg>
-            <span class="sr-only">Toggle Sidebar</span>
+            <span className="sr-only">Toggle Sidebar</span>
           </button>
-          <div>
-            <div class="flex items-center gap-2 cursor-pointer ">
-              <a href="/">
-                <p class="font-medium text-[17px] max-[500px]:text-sm max-[425px]:hidden">
-                  Asosiy
+            <h1 className="font-medium text-lg text-white">Asosiy</h1>
+          </div>
+
+          {/* Right side - Theme toggle and Profile */}
+          <div className="flex items-center gap-4">
+            <button className="p-2 border border-neutral-600 bg-neutral-900 rounded-lg hover:bg-neutral-950 cursor-pointer transition">
+              <Sun className="w-5 h-5 text-white" />
+            </button>
+
+            <div className="flex items-center gap-3">
+              <div className="text-right">
+                <h3 className="text-white font-medium">Olimbek Olimov</h3>
+                <p className="text-gray-400 text-sm flex items-center justify-end gap-1">
+                  <Users className="w-4 h-4" />
+                  Manager
                 </p>
-              </a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-chevron-right hidden max-[425px]:hidden"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6"></path>
-              </svg>
-              <p class="max-[500px]:text-sm"></p>
+              </div>
+              <button className="w-10 h-10 border-2 border-white rounded-full flex items-center justify-center text-white hover:bg-neutral-900 transition">
+                <User className="w-5 h-5" />
+              </button>
             </div>
           </div>
         </div>
-        <div></div>
       </div>
-      <div></div>
+
+      {/* Dashboard Content */}
+      <div className="p-1">
+        <h2 className="text-white text-2xl font-semibold">Dashboard</h2>
+      </div>
     </div>
   );
 };
