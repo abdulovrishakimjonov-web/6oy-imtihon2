@@ -9,37 +9,43 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    setIsLoading(true);
+  e.preventDefault();
+  setError("");
+  setIsLoading(true);
 
-    try {
-      // 1-qadam: kod yuborish
-      if (step === 1) {
-        await axios.post("/auth/send-code", {
-          email: email // yoki phone
-        });
-
-        setStep(2);
+  try {
+    // 1-qadam: email tekshiramiz
+    if (step === 1) {
+      if (email !== "usern88@mail.ru") {
+        throw new Error("Bu emailga ruxsat yo‘q");
       }
-
-      if (step === 2) {
-        const res = await axios.post("/auth/login", {
-          email: email,
-          code: code
-        });
-
-        localStorage.setItem("token", res.data.token);
-        localStorage.setItem("isAuth", "true");
-
-        alert("Muvaffaqiyatli kirildi!");
-      }
-    } catch (err) {
-      setError(err.response?.data?.message || "Xatolik yuz berdi");
-    } finally {
-      setIsLoading(false);
+      setStep(2);
     }
-  };
+
+    // 2-qadam: kod tekshiramiz
+    else if (step === 2) {
+      if (code !== "12345678") {
+        throw new Error("Kod noto‘g‘ri");
+      }
+
+      // FAKE TOKEN
+      const fakeToken = btoa(
+        JSON.stringify({ email, time: Date.now() })
+      );
+
+      localStorage.setItem("authToken", fakeToken);
+      localStorage.setItem("isAuth", "true");
+
+      alert("Muvaffaqiyatli kirildi!");
+      window.location.href = "/asosiy";
+    }
+  } catch (err) {
+    setError(err.message || "Xatolik");
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center ">
