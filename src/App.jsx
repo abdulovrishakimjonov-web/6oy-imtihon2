@@ -13,6 +13,7 @@ import Sozlamalar from "./pages/Sozlamalar";
 import Profile from "./pages/Profile";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute"; // ✅ QO‘SHILDI
+import AdminsPage from "./pages/Adminlar";
 
 const App = () => {
   return (
@@ -32,6 +33,7 @@ const App = () => {
           <Route path="asosiy" element={<Asosiy />} />
           <Route path="menagerlar" element={<Menagerlar />} />
           <Route path="adminlar" element={<Adminlar />} />
+          <Route path="/admins" element={<AdminsPage />} />
           <Route path="ustozlar" element={<Ustozlar />} />
           <Route path="studentlar" element={<Studentlar />} />
           <Route path="guruhlar" element={<Guruhlar />} />

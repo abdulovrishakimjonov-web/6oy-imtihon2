@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import axios from "../api/axios"; // ✅ TO‘G‘RI
+import axios from "../api/axios"; // request interceptor bilan token qo‘shiladi
 import { useAuth } from "../context/AuthContext";
 
 export default function AdminsPage() {
-  const { token } = useAuth(); // ✅ PARAMETRSIZ
+  const { token } = useAuth(); // ⚡️ PARAMETRSIZ, token contextdan olinadi
   const [admins, setAdmins] = useState([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -18,7 +18,7 @@ export default function AdminsPage() {
 
     const fetchAdmins = async () => {
       try {
-        const res = await axios.get("https://admin-crm.onrender.com/api/staff/all-admins");
+        const res = await axios.get("https://admin-crm.onrender.com/api/staff/all-admins"); // token avtomatik qo‘shiladi
         setAdmins(res.data?.data || []);
       } catch (err) {
         console.error("FETCH ADMINS ERROR:", err.response?.data || err.message);
@@ -31,19 +31,19 @@ export default function AdminsPage() {
     fetchAdmins();
   }, [token]);
 
- const filteredAdmins = admins.filter((admin) => {
-  const matchesSearch =
-    admin.first_name?.toLowerCase().includes(search.toLowerCase()) ||
-    admin.last_name?.toLowerCase().includes(search.toLowerCase()) ||
-    admin.email?.toLowerCase().includes(search.toLowerCase());
+  const filteredAdmins = admins.filter((admin) => {
+    const matchesSearch =
+      admin.first_name?.toLowerCase().includes(search.toLowerCase()) ||
+      admin.last_name?.toLowerCase().includes(search.toLowerCase()) ||
+      admin.email?.toLowerCase().includes(search.toLowerCase());
 
-  const matchesStatus =
-    statusFilter === "All"
-      ? true
-      : (admin.status || "").toLowerCase() === statusFilter.toLowerCase();
+    const matchesStatus =
+      statusFilter === "All"
+        ? true
+        : (admin.status || "").toLowerCase() === statusFilter.toLowerCase();
 
-  return matchesSearch && matchesStatus;
-});
+    return matchesSearch && matchesStatus;
+  });
 
   if (loading) return <p className="text-white">Loading...</p>;
 
@@ -59,7 +59,6 @@ export default function AdminsPage() {
           onChange={(e) => setSearch(e.target.value)}
           className="p-2 rounded text-black"
         />
-
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
@@ -87,17 +86,17 @@ export default function AdminsPage() {
           {filteredAdmins.length === 0 ? (
             <tr>
               <td colSpan="5" className="p-3 text-center text-gray-400">
-                Admin topilmadi
+                Hech qanday admin topilmadi
               </td>
             </tr>
           ) : (
             filteredAdmins.map((admin) => (
               <tr
-                key={admin.id || admin._id}
+                key={admin._id || admin.id}
                 className="border-t border-gray-700 hover:bg-gray-900"
               >
-                <td className="p-3">{admin.firstName}</td>
-                <td className="p-3">{admin.lastName}</td>
+                <td className="p-3">{admin.first_name}</td>
+                <td className="p-3">{admin.last_name}</td>
                 <td className="p-3">{admin.email}</td>
                 <td className="p-3">{admin.role}</td>
                 <td className="p-3">{admin.status}</td>
