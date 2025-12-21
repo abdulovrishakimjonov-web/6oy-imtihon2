@@ -17,7 +17,7 @@ import AdminsPage from "./pages/Adminlar";
 
 const App = () => {
   return (
-    <div className="bg-[#0C0A09] h-200">
+    <div className="bg-[#0C0A09]">
       <Routes>
 
         {/* 🔐 HIMOYALANGAN ROUTELAR */}

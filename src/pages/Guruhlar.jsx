@@ -1,64 +1,110 @@
-import { RightOutlined, SunOutlined, UsergroupAddOutlined, UserOutlined } from "@ant-design/icons";
-import { Sun, User, Users } from "lucide-react";
-import React from "react";
-import { NavLink, useOutletContext } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import axios from "../api/axios"; // request interceptor bilan token qo‘shiladi
+import { useAuth } from "../context/AuthContext";
 
-const Guruhlar = () => {
-  const { setOpen } = useOutletContext();
+export default function AdminsPage() {
+  const { token } = useAuth(); // ⚡️ PARAMETRSIZ, token contextdan olinadi
+  const [admins, setAdmins] = useState([]);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!token) {
+      console.warn("TOKEN YO‘Q");
+      setLoading(false);
+      return;
+    }
+
+    const fetchAdmins = async () => {
+      try {
+        const res = await axios.get("https://admin-crm.onrender.com/api/group/get-all-group"); // token avtomatik qo‘shiladi
+        setAdmins(res.data?.data || []);
+      } catch (err) {
+        console.error("FETCH ADMINS ERROR:", err.response?.data || err.message);
+        setAdmins([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAdmins();
+  }, [token]);
+
+  const filteredAdmins = admins.filter((admin) => {
+    const matchesSearch =
+      admin.first_name?.toLowerCase().includes(search.toLowerCase()) ||
+      admin.last_name?.toLowerCase().includes(search.toLowerCase()) ||
+      admin.email?.toLowerCase().includes(search.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === "All"
+        ? true
+        : (admin.status || "").toLowerCase() === statusFilter.toLowerCase();
+
+    return matchesSearch && matchesStatus;
+  });
+
+  if (loading) return <p className="text-white">Loading...</p>;
+
   return (
-    <div className="w-full">
-         <div className="w-full border-b border-neutral-600 px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-           <button
-            type="button"
-            onClick={() => setOpen(prev => !prev)}
-            className="inline-flex items-center justify-center rounded-md transition hover:bg-white/10 size-6"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="text-white"
-            >
-              <rect width="18" height="18" x="3" y="3" rx="2" />
-              <path d="M9 3v18" />
-            </svg>
-            <span className="sr-only">Toggle Sidebar</span>
-          </button>
-            <NavLink to="/" className="font-medium text-lg text-white">Asosiy <RightOutlined /></NavLink>
-            <NavLink to="/" className="font-medium text-lg text-white">Guruhlar</NavLink>
-          </div>
+    <div className="p-6 text-white min-h-screen ">
+      <h1 className="text-2xl font-bold mb-4">Adminlar ro'yxati</h1>
 
-          <div className="flex items-center gap-4">
-            <button className="p-2 border border-neutral-600 bg-neutral-900 rounded-lg hover:bg-neutral-950 cursor-pointer transition">
-              <Sun className="w-5 h-5 text-white" />
-            </button>
-
-            <div className="flex items-center gap-3">
-              <div className="text-right">
-                <h3 className="text-white font-medium">Olimbek Olimov</h3>
-                <p className="text-gray-400 text-sm flex items-center justify-end gap-1">
-                  <Users className="w-4 h-4" />
-
-                  Manager
-                </p>
-              </div>
-              <button className="w-10 h-10 border-2 border-white rounded-full flex items-center justify-center text-white hover:bg-neutral-900 transition">
-                <User className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-        </div>
+      <div className="flex items-center mb-4 gap-4">
+        <input
+          type="text"
+          placeholder="Search..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="p-2 rounded text-black"
+        />
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="p-2 rounded text-black"
+        >
+          <option>All</option>
+          <option>faol</option>
+          <option>tatilda</option>
+          <option>nofaol</option>
+        </select>
       </div>
-        </div>
-  )
-}
 
-export default Guruhlar
+      <table className="min-w-full border border-gray-700">
+        <thead>
+          <tr className="bg-gray-800">
+            <th className="p-3 text-left">Ism</th>
+            <th className="p-3 text-left">Familiya</th>
+            <th className="p-3 text-left">Email</th>
+            <th className="p-3 text-left">Rol</th>
+            <th className="p-3 text-left">Holat</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {filteredAdmins.length === 0 ? (
+            <tr>
+              <td colSpan="5" className="p-3 text-center text-gray-400">
+                Hech qanday admin topilmadi
+              </td>
+            </tr>
+          ) : (
+            filteredAdmins.map((admin) => (
+              <tr
+                key={admin._id || admin.id}
+                className="border-t border-gray-700 hover:bg-gray-900"
+              >
+                <td className="p-3">{admin.first_name}</td>
+                <td className="p-3">{admin.last_name}</td>
+                <td className="p-3">{admin.email}</td>
+                <td className="p-3">{admin.role}</td>
+                <td className="p-3">{admin.status}</td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}

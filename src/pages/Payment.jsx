@@ -67,7 +67,7 @@ const Payment = () => {
       </div>
 
       <div className='px-6'>
-        <div className='w-full border border-neutral-800 rounded-xl flex px-5 py-2.5 items-center gap-40'>
+        <div className='w-full border border-neutral-800 rounded-xl flex px-5 py-2 items-center gap-40'>
         <NavLink to="" className="text-white text-[15px] font-semibold">Talaba</NavLink>
         <NavLink to="" className="text-white text-[15px] font-semibold">Guruh</NavLink>
         <NavLink to="" className="text-white text-[15px] font-semibold">Miqdor</NavLink>

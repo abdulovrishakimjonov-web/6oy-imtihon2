@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 
 const Header = () => {
   return (
-    <div className="p-4 border-r-1 h-[100vh] border-gray-300 bg-[#0C0A09]">
+    <header className="p-4 border-r-1 h-[100vh] border-gray-300 sticky top-0 left-0 bg-[#0C0A09]">
       <div className="pb-7">
         <h1 className="font-[700] text-[16.5px] text-white">Admin CRM</h1>
       </div>
@@ -367,7 +367,7 @@ const Header = () => {
           </ul>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 
