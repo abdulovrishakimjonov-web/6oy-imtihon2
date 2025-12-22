@@ -1,8 +1,12 @@
 import React from "react";
 import { Menu, Sun, Users, User } from "lucide-react";
 import { useOutletContext } from "react-router-dom";
+import { Calendar } from 'antd';
 
 const Asosiy = () => {
+   const onPanelChange = (value, mode) => {
+    console.log(value.format('YYYY-MM-DD'), mode);
+  };
   // const [open, setOpen] = React.useState(true);
    const { setOpen } = useOutletContext();
 
@@ -63,6 +67,7 @@ const Asosiy = () => {
       {/* Dashboard Content */}
       <div className="p-1">
         <h2 className="text-white text-2xl font-semibold">Dashboard</h2>
+        <Calendar onPanelChange={onPanelChange} />
       </div>
     </div>
   );

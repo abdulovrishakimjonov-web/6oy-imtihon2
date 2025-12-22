@@ -1,13 +1,22 @@
 import React, { useEffect, useState } from "react";
-import axios from "../api/axios"; // request interceptor bilan token qo‘shiladi
+import { Link, useOutletContext } from "react-router-dom";
+import Header from "../components/Header";
+import axios from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import { DeleteOutlined, EditOutlined, EyeOutlined, FieldTimeOutlined, UsergroupAddOutlined } from "@ant-design/icons";
 
-export default function AdminsPage() {
-  const { token } = useAuth(); // ⚡️ PARAMETRSIZ, token contextdan olinadi
+const Adminlar = () => {
+  const [showSearch, setShowSearch] = useState(false);
+  const { token } = useAuth();
   const [admins, setAdmins] = useState([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [loading, setLoading] = useState(true);
+ const { setOpen } = useOutletContext();
+
+  useEffect(() => {
+    localStorage.setItem("menuOpen", JSON.stringify(open));
+  }, [open]);
 
   useEffect(() => {
     if (!token) {
@@ -18,7 +27,9 @@ export default function AdminsPage() {
 
     const fetchAdmins = async () => {
       try {
-        const res = await axios.get("https://admin-crm.onrender.com/api/course/get-courses"); // token avtomatik qo‘shiladi
+        const res = await axios.get(
+          "https://admin-crm.onrender.com/api/course/get-courses"
+        );
         setAdmins(res.data?.data || []);
       } catch (err) {
         console.error("FETCH ADMINS ERROR:", err.response?.data || err.message);
@@ -30,7 +41,6 @@ export default function AdminsPage() {
 
     fetchAdmins();
   }, [token]);
-
   const filteredAdmins = admins.filter((admin) => {
     const matchesSearch =
       admin.first_name?.toLowerCase().includes(search.toLowerCase()) ||
@@ -45,66 +55,208 @@ export default function AdminsPage() {
     return matchesSearch && matchesStatus;
   });
 
-  if (loading) return <p className="text-white">Loading...</p>;
-
+console.log(admins)
   return (
-    <div className="p-6 text-white min-h-screen ">
-      <h1 className="text-2xl font-bold mb-4">Adminlar ro'yxati</h1>
+    <div className="flex w-full min-h-screen bg-[#0C0A09] text-[#EBFAF9]">
+      <div className={open ? "block" : "hidden"}></div>
 
-      <div className="flex items-center mb-4 gap-4">
-        <input
-          type="text"
-          placeholder="Search..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="p-2 rounded text-black"
-        />
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="p-2 rounded text-black"
-        >
-          <option>All</option>
-          <option>faol</option>
-          <option>tatilda</option>
-          <option>nofaol</option>
-        </select>
-      </div>
-
-      <table className="min-w-full border border-gray-700">
-        <thead>
-          <tr className="bg-gray-800">
-            <th className="p-3 text-left">Ism</th>
-            <th className="p-3 text-left">Familiya</th>
-            <th className="p-3 text-left">Email</th>
-            <th className="p-3 text-left">Rol</th>
-            <th className="p-3 text-left">Holat</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {filteredAdmins.length === 0 ? (
-            <tr>
-              <td colSpan="5" className="p-3 text-center text-gray-400">
-                Hech qanday admin topilmadi
-              </td>
-            </tr>
-          ) : (
-            filteredAdmins.map((admin) => (
-              <tr
-                key={admin._id || admin.id}
-                className="border-t border-gray-700 hover:bg-gray-900"
+      <div className="flex-1">
+        <div className="p-[12px] border-neutral-600 flex justify-between  border-b w-full pl-3">
+          <div class="flex items-center gap-4">
+            <button
+            type="button"
+            onClick={() => setOpen(prev => !prev)} // ✅ QO‘SHILDI
+            className="inline-flex items-center justify-center rounded-md transition hover:bg-white/10 size-6"
+          >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-panel-left size-6"
+                aria-hidden="true"
               >
-                <td className="p-3">{admin.first_name}</td>
-                <td className="p-3">{admin.last_name}</td>
-                <td className="p-3">{admin.email}</td>
-                <td className="p-3">{admin.role}</td>
-                <td className="p-3">{admin.status}</td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                <path d="M9 3v18"></path>
+              </svg>
+              <span class="sr-only">Toggle Sidebar</span>
+            </button>
+            <div>
+              <div>
+                <div class="flex items-center gap-2 cursor-pointer ">
+                  <a href="/">
+                    <p class="font-medium max-[500px]:text-sm text-[17px] max-[425px]:hidden">
+                      Asosiy
+                    </p>
+                  </a>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-chevron-right false max-[425px]:hidden"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                  <Link to={"/"} class="max-[500px]:text-sm text-[17px]">
+                    Courses
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div>
+              <button class="items-center justify-center gap-2  rounded-md text-sm font-medium transition-all outline-none  border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground size-9 flex">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-moon  absolute h-[1.2rem] w-[1.2rem]  scale-100 transition-all dark:rotate-0 dark:scale-100"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="flex items-center  gap-2">
+              <div class="flex flex-col items-end">
+                <h1 class="max-[500px]:text-sm max-[342px]:hidden">
+                  Olimbek Olimov
+                </h1>
+                <p class="flex items-center gap-1 text-sm max-[500px]:text-[12px] max-[342px]:hidden">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-users max-[500px]:text-sm"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  Manager
+                </p>
+              </div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="35"
+                height="35"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-circle-user !text-foreground"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="10" r="3"></circle>
+                <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div className="w-full flex items-center justify-between pl-4 pr-4">
+          <h1 className="font1 text-[19px] font-[600]">Guruhlar ro'yxati</h1>
+          <div className="p-4 flex items-center gap-3">
+            <button className="h-9 px-3 flex items-center gap-2 rounded-lg bg-white text-black text-sm font-medium">
+              <span className="text-lg leading-none">+</span>
+              guruh Qo‘shish
+            </button>
+          </div>
+        </div>
+
+        <div className="pt-4 p-4 text-[15px] font1">
+          <div className="bg-[#0C0A09] rounded-xl border-b border-neutral-900 overflow-hidden">
+            <table className="w-full text-left">
+              
+
+              <tbody>
+                {loading ? (
+                  Array.from({ length: 10 }).map((_, i) => (
+                    <tr key={i} className="border-b border-[#e8e7e6] ">
+                      <td className="px-6 py-4">
+                        <div className=" rounded-full bg-gray-100 " />
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="h-4 w-40 rounded-full bg-gray-100 animate-pulse" />
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="h-4 w-56 rounded-full bg-gray-100 animate-pulse" />
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="h-4 w-24 rounded-full bg-gray-100 animate-pulse" />
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="h-5 w-24 rounded-full bg-gray-100 animate-pulse" />
+                      </td>
+                      <td className="px-6 py-4 flex justify-end">
+                        <div className="h-4 w-6 rounded-full bg-gray-100 animate-pulse" />
+                      </td>
+                    </tr>
+                  ))
+                ) : admins.length === 0 ? (
+                  <tr>
+                    <td colSpan="6" className="py-6 text-center text-gray-400">
+                      Hech qanday admin topilmadi
+                    </td>
+                  </tr>
+                ) : (
+                
+                  admins.map((admin) => (
+                    <div className="mb-6">
+                      <tr
+                      key={admin._id || admin.id} className="flex flex-col border w-100 rounded-xl border-neutral-600">
+                      <div className="flex justify-between items-center px-6">
+                        <td className=" py-4 flex justify-between text-[25px] font-semibold">{admin.description}</td>
+                      <td className="px-6 rounded-md bg-neutral-800">{admin.price} UZS</td>
+                      </div>
+                      <td className="px-6 text-neutral-400">{admin.name.name}</td>
+                      <td className="px-6 flex items-center gap-2 text-neutral-200"><FieldTimeOutlined />{admin.duration}</td>
+                      <td className="px-6 py-3 flex items-center gap-2 text-neutral-200"><UsergroupAddOutlined />15 students</td>
+                      <div className="flex items-center justify-between mb-4 px-6">
+                        <button className="px-3 bg-neutral-800 py-1 rounded-md cursor-pointer"><EditOutlined />Edit</button>
+                        <button className="px-3 bg-red-500 py-1 rounded-md cursor-pointer"><DeleteOutlined />Delete</button>
+                        <button className="px-3 bg-blue-500 py-1 rounded-md cursor-pointer"><EyeOutlined />View</button>
+                      </div>
+                    </tr>
+                    </div>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   );
-}
+};
+
+export default Adminlar;

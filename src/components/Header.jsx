@@ -2,26 +2,31 @@ import React from "react";
 import { NavLink } from "react-router-dom";
 
 const Header = () => {
+  const toggleHeader = () => {
+    setOpen((prev) => !prev);
+  };
   return (
-    <header className="p-4 border-r-1 h-[100vh] border-gray-300 sticky top-0 left-0 bg-[#0C0A09]">
+    <header className="p-4 border-r-1 h-[100vh] border-neutral-600 sticky top-0 left-0 bg-[#0C0A09]">
       <div className="pb-7">
         <h1 className="font-[700] text-[16.5px] text-white">Admin CRM</h1>
       </div>
       <div className="pb-4">
         <h1 className="font-[600] text-[17px] text-white">Menu</h1>
         <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-md transition hover:bg-white/10 size-6"
-        ></button>
+      type="button"
+      onClick={toggleHeader}
+      className="inline-flex items-center justify-center
+      rounded-md transition hover:bg-white/10 size-6"
+    >
+    </button>
         <div>
           <ul className="flex flex-col gap-[9px]">
             <NavLink
               to={"/"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border-1 rounded-[10px] border-neutral-600"
+                  : "border-1  rounded-[10px] transition-all hover:border-neutral-600 transition-all"
               }
             >
               <a class="flex w-55 items-center gap-3 p-2 pb-[6px] pt-[6px] pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
@@ -48,8 +53,8 @@ const Header = () => {
               to={"/menagerlar"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border-1 rounded-[10px] border-neutral-600"
+                  : "border-1  rounded-[10px] transition-all hover:border-neutral-600 transition-all"
               }
             >
               <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
@@ -76,11 +81,11 @@ const Header = () => {
               to={"/adminlar"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border-1 rounded-[10px] border-neutral-600"
+                  : "border-1  rounded-[10px] hover:border-neutral-600 transition-all"
               }
             >
-              <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
+              <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px]  rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
                 <span class="text-xl">
                   <svg
                     stroke="currentColor"
@@ -104,8 +109,8 @@ const Header = () => {
               to={"/ustozlar"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border rounded-[10px] border-neutral-600"
+                  : "border  rounded-[10px] hover:border-neutral-600 transition-all"
               }
             >
               <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
@@ -132,8 +137,8 @@ const Header = () => {
               to={"/studentlar"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border rounded-[10px] border-neutral-600"
+                  : "border  rounded-[10px] hover:border-neutral-600 transition-all"
               }
             >
               <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
@@ -160,8 +165,8 @@ const Header = () => {
               to={"/guruhlar"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border rounded-[10px] border-neutral-600"
+                  : "border  rounded-[10px] hover:border-neutral-600 transition-all"
               }
             >
               <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
@@ -188,8 +193,8 @@ const Header = () => {
               to={"/kurslar"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border rounded-[10px] border-neutral-600"
+                  : "border rounded-[10px] hover:border-neutral-600 transition-all"
               }
             >
               <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
@@ -209,14 +214,14 @@ const Header = () => {
                       stroke-width="32"
                       d="M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0 1 16 16v288a16 16 0 0 1-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0 1 16-16c131.57.59 192 32.84 208 96zm0 0v288"
                       className="text-white"/>
-                    {/* <path
+                    <path
                       fill="none"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       stroke-width="32"
                       d="M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0 1 16 16v288a16 16 0 0 1-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0 1 16-16c131.57.59 192 32.84 208 96zm0 0v288"
                       className="text-white"
-                    ></path> */}
+                    ></path>
                   </svg>
                 </span>
                 <span className="text-[17px] text-white">Kurslar</span>
@@ -226,8 +231,8 @@ const Header = () => {
               to={"/payment"}
               className={({ isActive }) =>
                 isActive
-                  ? "border-1 rounded-[10px] border-gray-300"
-                  : "border-1  rounded-[10px] transition-all hover:border-gray-300 transition-all"
+                  ? "border rounded-[10px] border-neutral-600"
+                  : "border  rounded-[10px] hover:border-neutral-600 transition-all"
               }
             >
               <a class="flex items-center w-53.5 gap-3 p-2 pb-[6px] pt-[6px] rounded-lg transition-all border border-transparent cursor-pointer hover:!border-foreground/70 ">
@@ -261,8 +266,8 @@ const Header = () => {
               to={"/sozlamalar"}
               className={({ isActive }) =>
                 isActive
-                  ? "border flex items-center gap-3 p-2 rounded-lg transition-all  cursor-pointer border-[#9e9d9d] "
-                  : "border flex items-center gap-3 p-2 rounded-lg hover:border-gray-300 cursor-pointer transition-all"
+                  ? "border flex items-center gap-3 p-2 rounded-lg transition-all  cursor-pointer border-neutral-600 "
+                  : "border flex items-center gap-3 p-2 rounded-lg hover:border-neutral-600 cursor-pointer transition-all"
               }
             >
               <span class="text-xl">
@@ -292,8 +297,8 @@ const Header = () => {
               to={"/profile"}
               className={({ isActive }) =>
                 isActive
-                  ? "border flex items-center gap-3 p-2 rounded-lg transition-all  cursor-pointer border-[#9e9d9d] "
-                  : "border flex items-center gap-3 p-2 rounded-lg hover:border-gray-300 cursor-pointer transition-all"
+                  ? "border flex items-center gap-3 p-2 rounded-lg transition-all  cursor-pointer border-neutral-600"
+                  : "border flex items-center gap-3 p-2 rounded-lg hover:border-neutral-600 cursor-pointer transition-all"
               }
             >
               <span class="text-xl">
@@ -329,8 +334,8 @@ const Header = () => {
               to={"/login"}
               className={({ isActive }) =>
                 isActive
-                  ? "border flex items-center gap-3 p-2 rounded-lg transition-all  cursor-pointer border-[#9e9d9d] "
-                  : "border flex items-center gap-3 p-2 rounded-lg hover:border-gray-300 cursor-pointer transition-all"
+                  ? "border flex items-center gap-3 p-2 rounded-lg transition-all  cursor-pointer border-neutral-600 "
+                  : "border flex items-center gap-3 p-2 rounded-lg hover:border-neutral-600 cursor-pointer transition-all"
               }
             >
               <svg
