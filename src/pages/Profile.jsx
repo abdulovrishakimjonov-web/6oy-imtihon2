@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import { Link, useOutletContext } from "react-router-dom";
+import { SunOutlined } from "@ant-design/icons";
 
 const Profile = () => {
   const { token } = useAuth();
@@ -137,23 +138,9 @@ const Profile = () => {
         </div>
         <div class="flex items-center gap-4">
           <div>
-            <button class="items-center justify-center gap-2  rounded-md text-sm font-medium transition-all outline-none  border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground size-9 flex">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-moon  absolute h-[1.2rem] w-[1.2rem]  scale-100 transition-all dark:rotate-0 dark:scale-100"
-                aria-hidden="true"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-              </svg>
-            </button>
+            <button className="items-center border-neutral-600 justify-center gap-2 rounded-md text-sm font-medium transition-all outline-none border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground size-9 flex">
+                <SunOutlined />
+              </button>
           </div>
           <div class="flex items-center  gap-2">
             <div class="flex flex-col items-end">
