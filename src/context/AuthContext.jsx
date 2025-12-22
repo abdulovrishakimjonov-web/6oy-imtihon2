@@ -52,10 +52,11 @@ export function AuthProvider({ children }) {
   const logout = () => {
     setUser(null);
     setToken(null);
-    localStorage.clear();
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
   };
 
-  if (loading) return null; // yoki loader
+  if (loading) return <div>Loading...</div>; // Loader qo‘yildi
 
   return (
     <AuthContext.Provider value={{ user, token, login, logout }}>
